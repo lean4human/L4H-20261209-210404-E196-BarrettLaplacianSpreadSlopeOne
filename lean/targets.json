@@ -24,6 +24,30 @@
           "value": "式 (3.2) 给出通用上界 $5(n-1)/2$。图 3 表明展幅可以超过图的阶。猜想问的是，能否用同一个常数控制所有图阶下的这一超出量。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum order is two. Lower orders have an empty constrained sphere. Empty digraphs, reciprocal arcs, and cases of coincident extrema are allowed at eligible orders.",
+        "correspondence": {
+          "conclusion": "One real C must bound the spread above by the graph order plus C for every allowed n and every permitted graph. This is the positive proposition fixed for proof or disproof.",
+          "correspondence": "Relabeling vertices by Fin n preserves adjacency, the row sums, and the admissible quadratic values. Real finite-dimensional compactness identifies the Lean infimum and supremum with the source minimum and maximum.",
+          "definitions": "Sections 2 and 3 define the 0/1 adjacency matrix, out-degree Laplacian, real quadratic extrema on the constrained unit sphere, and spread as β minus α. The target defines each of these objects.",
+          "hypotheses": "The §6 p. 14 convention is unweighted digraphs. The simple directed graph domain, absence of loops, and n ≥ 2 condition agree with the frozen assumptions and the source extrema domain.",
+          "reviewer": "site-review-0emK5xDKPr3ba-TZzXklWfSa23JTBGBXJ7UxDEK8RLk",
+          "scope": "The reviewed proposition is the full unweighted Conjecture 6.7. The paper presents balance and polygonality in numbered companion conjectures, and discusses a conditional weighted extension immediately before 6.7.",
+          "source_statement": "Conjecture 6.7 in arXiv:2206.15410v1, §6 p. 16, repeats the p. 6 proposal to replace (3.2) by a linear upper bound with slope one. The frozen statement makes its uniform intercept explicit."
+        },
+        "dependencies": "The registered target imports Mathlib. Its definitions need finite sums, real matrices, the Euclidean norm and real extrema. The separate solution pins the TrureTuring refutation.",
+        "domains": "The intercept and matrix entries are real, graph orders are natural, vertices lie in Fin n, and the vector space is EuclideanSpace ℝ (Fin n).",
+        "evidence": {
+          "audit_sha256": "dcbf2b64072cc8d30da9e6c9c73ad587837c2f2311e7728ca7a1d905dc0e03fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f4bfe18c1d60d9f2c97ec744b105b4e050179dcc434cae83617155b40ebcff8"
+        },
+        "nonvacuity": "For each order at least two, there is an empty digraph and a real zero-sum unit vector obtained by normalizing the difference of two coordinate vectors.",
+        "preparer": "site-publication-6af88d9da13e68f268b487b191a5d3059a3f48f8",
+        "reviewer": "site-review-0emK5xDKPr3ba-TZzXklWfSa23JTBGBXJ7UxDEK8RLk",
+        "source_sha256": "f5a38de1c68abf509bc72ed7e64e1433ff86237f69b03db2f5f99c30ea909782",
+        "target_digest": "1106286cbbd19fdf564c3b100c621d50ee59640c705415cb358c5f4f3eacba77"
+      },
       "source": {
         "authors": [
           "Wayne Barrett",
@@ -38,7 +62,7 @@
         "revision": "6af88d9da13e68f268b487b191a5d3059a3f48f8",
         "sha256": "f5a38de1c68abf509bc72ed7e64e1433ff86237f69b03db2f5f99c30ea909782"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1106286cbbd19fdf564c3b100c621d50ee59640c705415cb358c5f4f3eacba77"
     }
   }
