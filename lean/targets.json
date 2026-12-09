@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210404-E196-BarrettLaplacianSpreadSlopeOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a digraph $G$ on $n$ vertices, let $A_{ij}$ be $1$ if there is an arc from $i$ to $j$ and $0$ otherwise. Let $D$ be diagonal with $D_{ii}=\\sum_j A_{ij}$, the out-degree of vertex $i$, and set $L=D-A$. On the sphere $S=\\{x\\in\\mathbb{R}^{n}:\\sum_{i=1}^n x_i=0,\\ \\|x\\|_2=1\\}$, define the Laplacian spread by\n\n$$\\operatorname{sp}(G)=\\max_{x\\in S}x^{\\mathsf T}Lx-\\min_{x\\in S}x^{\\mathsf T}Lx.$$\n\nDoes there exist a single real constant $C$ such that\n\n$$\\operatorname{sp}(G)\\le n+C$$\n\nfor every $n\\ge 2$ and every unweighted simple digraph $G$ on $n$ vertices?",
+          "title": "Barrett et al.’s Conjecture 6.7 on a slope-one bound for digraph Laplacian spread",
+          "value": "Equation (3.2) gives the universal upper bound $5(n-1)/2$. Figure 3 shows that the spread can exceed the order of the graph. The conjecture asks whether that excess can be bounded by one constant over all graph orders."
+        },
+        "zh": {
+          "statement": "设有向图 $G$ 有 $n$ 个顶点。若有从 $i$ 到 $j$ 的弧，令 $A_{ij}=1$，否则令 $A_{ij}=0$。设 $D$ 为对角矩阵，其对角元 $D_{ii}=\\sum_j A_{ij}$ 是顶点 $i$ 的出度，并令 $L=D-A$。在球面 $S=\\{x\\in\\mathbb{R}^{n}:\\sum_{i=1}^n x_i=0,\\ \\|x\\|_2=1\\}$ 上，将拉普拉斯展幅定义为\n\n$$\\operatorname{sp}(G)=\\max_{x\\in S}x^{\\mathsf T}Lx-\\min_{x\\in S}x^{\\mathsf T}Lx.$$\n\n判断是否存在同一个实常数 $C$，使每个 $n\\ge 2$ 及每个具有 $n$ 个顶点的无权简单有向图 $G$ 都满足下式。\n\n$$\\operatorname{sp}(G)\\le n+C.$$",
+          "title": "Barrett 等人关于有向图拉普拉斯展幅的斜率 1 上界猜想（猜想 6.7）",
+          "value": "式 (3.2) 给出通用上界 $5(n-1)/2$。图 3 表明展幅可以超过图的阶。猜想问的是，能否用同一个常数控制所有图阶下的这一超出量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wayne Barrett",
+          "Thomas R. Cameron",
+          "Emily Evans",
+          "H. Tracy Hall",
+          "Mark Kempton"
+        ],
+        "locator": "§6, Conjecture 6.7, printed and PDF p. 16. See also §3, equation (3.2) and the sentence after it, p. 6.",
+        "path": "README.md",
+        "prior_credit": "Barrett, Cameron, Evans, Hall, and Kempton posed Conjecture 6.7. Figure 3 in their paper supplies one graph whose spread exceeds its order. The cited TrureTuring declaration refutes the existence of a real intercept that works for all orders and graphs.",
+        "revision": "6af88d9da13e68f268b487b191a5d3059a3f48f8",
+        "sha256": "f5a38de1c68abf509bc72ed7e64e1433ff86237f69b03db2f5f99c30ea909782"
+      },
+      "state": "preparing",
+      "target_digest": "1106286cbbd19fdf564c3b100c621d50ee59640c705415cb358c5f4f3eacba77"
+    }
+  }
 }
