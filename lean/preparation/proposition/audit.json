@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order guard admits n = 2 and excludes smaller orders. Within each order it admits the empty graph, the complete loopless digraph, and asymmetric graphs.",
+      "clause": "graph-domain",
+      "conclusion": "Each graph in this domain must satisfy the same bound on its Laplacian spread with the single preceding real intercept.",
+      "definitions": "Fin n labels n vertices and Digraph.Adj assigns one truth value to each ordered pair, which carries exactly the data of an unweighted simple digraph when the diagonal is absent.",
+      "dependencies": "Mathlib supplies the directed adjacency relation and the finite index type. The order condition and loop condition occur explicitly in the frozen target.",
+      "hypotheses": "The explicit hypothesis ∀ i : Fin n, ¬ G.Adj i i excludes every loop. Independence of G.Adj i j and G.Adj j i allows both opposite arcs.",
+      "nonvacuity": "The relation that is false on every pair gives an admissible graph for every n ≥ 2. Finite relabeling to Fin n preserves the graph data and the extremal values.",
+      "quantifiers": "For each natural n with 2 ≤ n, the claim ranges over every Digraph on Fin n that satisfies the diagonal nonadjacency hypothesis.",
+      "scope_and_credit": "The domain comes from Barrett, Cameron, Evans, Hall and Kempton, §2 p. 2 and the unweighted convention in §6 p. 14. The registered question covers general digraphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty graph both matrices vanish. For a graph with both opposite arcs, each of their two entries contributes to its own row sum.",
+      "clause": "out-degree-laplacian",
+      "conclusion": "Matrix.diagonal applied to the row sums minus Matrix.of applied to the adjacency entries is precisely the source out-degree Laplacian L = D − A.",
+      "definitions": "The real indicator of G.Adj i j is the adjacency entry. Its sum over all j is the out-degree of i and supplies the ith diagonal entry before subtracting the adjacency matrix.",
+      "dependencies": "The frozen definition uses Mathlib finite sums and matrices, together with a classical decision of each adjacency proposition.",
+      "hypotheses": "The row counts use the ordered adjacency relation. The enclosing target requires the diagonal adjacency entries to vanish and permits asymmetry off the diagonal.",
+      "nonvacuity": "The finite sum and the classical indicator give a real matrix for every admissible graph, including a graph with isolated vertices.",
+      "quantifiers": "For every ordered pair of indices i and j in Fin n, the matrix entry depends on the arc directed from i to j.",
+      "scope_and_credit": "The formula is the authors’ definition in §2 p. 2. The same adjacency indicator and subtraction appear in the fixed upstream laplacian definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the two coordinates can be opposite with unit norm. At n = 1 the zero-sum condition forces the zero vector, which the outer order guard excludes.",
+      "clause": "admissible-quadratic-values",
+      "conclusion": "The set contains exactly the quadratic values on the real constrained sphere, with the same vector in the left and right slots of the form.",
+      "definitions": "The finite coordinate sum is the inner product with the all-ones vector. EuclideanSpace gives the Euclidean norm and dotProduct with mulVec is xᵀLx.",
+      "dependencies": "The only graph-dependent input to the quadratic form is the frozen BCE20.laplacian. Mathlib provides EuclideanSpace, dotProduct and Matrix.mulVec.",
+      "hypotheses": "A witness has coordinate sum zero and norm exactly one. These conditions translate the source constraints x perpendicular to the all-ones vector and unit Euclidean norm.",
+      "nonvacuity": "For n ≥ 2, normalize the difference of two distinct standard basis vectors. Its coordinate sum stays zero and its norm becomes one.",
+      "quantifiers": "For each graph, a real t belongs to the value set exactly when some real vector indexed by Fin n satisfies all three stated conjuncts.",
+      "scope_and_credit": "The real transpose formulas are the authors’ α and β definitions in §2 p. 2. Proposition 2.1(iv) on p. 3 identifies their relation to the restricted numerical range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 there are two antipodal admissible vectors and the quadratic values agree, so the spread is zero. Equal extrema are allowed in every eligible order.",
+      "clause": "spread-extrema",
+      "conclusion": "BCE20.spread subtracts the lower extremum from the upper extremum, giving the width of the real part of the restricted numerical range.",
+      "definitions": "The frozen alpha uses sInf and beta uses sSup. On this nonempty compact image these are the attained minimum and maximum, respectively.",
+      "dependencies": "The correspondence uses finite-dimensional compactness, continuity of the quadratic form, and the frozen quadraticValues definition. Proposition 2.1(iv) supplies the source interpretation.",
+      "hypotheses": "The source order guard supplies a nonempty sphere. The zero-sum hyperplane meets the closed Euclidean unit sphere in a compact set and the quadratic form is continuous.",
+      "nonvacuity": "The continuous image of the nonempty compact constrained sphere is nonempty and compact in ℝ, so both extrema are finite and attained.",
+      "quantifiers": "For every admissible graph, the lower and upper extrema range over the entire same real quadratic value set.",
+      "scope_and_credit": "The extrema occur in §2 pp. 2–3 and their subtraction occurs in §3 p. 5, all from the 2022 preprint by Barrett and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes equality and lets C range over all reals. The n = 2 case and the empty graph at each eligible order belong to the universal domain.",
+      "clause": "uniform-slope-one",
+      "conclusion": "The target asserts the non-strict upper bound on spread. Negating the whole proposition is equivalent to requiring a violating admissible graph for each real C.",
+      "definitions": "The slope is the coefficient one of n coerced to ℝ, and the only free choice in the affine bound n + C is its real intercept.",
+      "dependencies": "The target depends on BCE20.spread and the frozen graph domain only. The displayed bound (3.2) motivates the question and contributes no extra hypothesis to Lean.",
+      "hypotheses": "For every n ≥ 2 the implication applies to every loopless unweighted simple digraph of that order. This includes digraphs with unequal in-degrees and out-degrees.",
+      "nonvacuity": "Every order n ≥ 2 has admissible graphs and nonempty real quadratic value sets. The graph of Figure 3 witnesses excess over order for one graph.",
+      "quantifiers": "There exists one real C before the universal quantifiers over natural orders and all graphs at each eligible order. Thus C has no dependence on n or G.",
+      "scope_and_credit": "The paper poses the claim in §3 p. 6 and formally as Conjecture 6.7 in §6 p. 16. TrureTuring supplies the later negation at its pinned result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f4bfe18c1d60d9f2c97ec744b105b4e050179dcc434cae83617155b40ebcff8",
+  "repository": "lean4human/L4H-20261209-210404-E196-BarrettLaplacianSpreadSlopeOne",
+  "reviewer_operation": "site-review-0emK5xDKPr3ba-TZzXklWfSa23JTBGBXJ7UxDEK8RLk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen question was checked against arXiv:2206.15410v1, including the graph and matrix definitions on p. 2, the extrema interpretation on pp. 2–3, the spread definition on p. 5, the precursor following (3.2) on p. 6, and the unweighted convention and formal conjecture on pp. 14 and 16. The five anchored clauses account for the graph domain, operator, quadratic test set, extrema and spread, and the uniform slope-one statement with its original direction.",
+  "source_digest": "f5a38de1c68abf509bc72ed7e64e1433ff86237f69b03db2f5f99c30ea909782",
+  "target_id": "proposition"
+}
